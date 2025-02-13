@@ -1,57 +1,63 @@
 package com.manager.fuelmanagement.security;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 import javax.crypto.SecretKey;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
-import java.util.Map;
 
 @Component
 public class JwtUtil {
-    private static final String SECRET_KEY = "secretkeyLongAndsecure123";
-    private static final long EXPIRATION_TIME = 86400000; // 1 day (in milliseconds)
+    @Value("${JWT_SECRET}")
+    private String secret;
+    
+    private final SecretKey key = Keys.hmacShaKeyFor("j9RhNsLHUGcDArVgU1JNbkpTWW4vFaQ39KhSV/osdAk=".getBytes());
 
-    private SecretKey getSigningKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
-        return Keys.hmacShaKeyFor(keyBytes);
+
+    public String extractUsername(String token) {
+        return parseClaims(token).getPayload().getSubject();
+    }
+
+    public boolean validateToken(String token, UserDetails userDetails) {
+        return extractUsername(token).equals(userDetails.getUsername()) && !isTokenExpired(token);
+    }
+
+    private boolean isTokenExpired(String token) {
+        return parseClaims(token).getPayload().getExpiration().before(new Date());
+    }
+
+    private Jws<Claims> parseClaims(String token) {
+        return Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token);
     }
 
     public String generateToken(String username) {
         return Jwts.builder()
-                .claims(Map.of(
-                        "sub", username,  // "sub" is the subject (username)
-                        "iat", new Date(), // Issued at
-                        "exp", new Date(System.currentTimeMillis() + EXPIRATION_TIME) // Expiry time
-                ))
-                .signWith(getSigningKey())
+                .claim("sub", username) // 👈 Replace .setSubject() with .claim("sub", username)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 hour expiry
+                .signWith(key, Jwts.SIG.HS256)
                 .compact();
     }
-
-    public String extractUsername(String token) {
-        return Jwts.parser()
-                .verifyWith(getSigningKey())
+    
+    public Claims extractClaims(String token) {
+        return Jwts.parser() // ✅ Use Jwts.parser() instead of Jwts.parserBuilder()
+                .verifyWith(key) // ✅ Use verifyWith() instead of setSigningKey()
                 .build()
-                .parseSignedClaims(token)
-                .getPayload()
-                .get("sub", String.class);
+                .parseSignedClaims(token) // ✅ Use parseSignedClaims() instead of parseClaimsJws()
+                .getPayload();
     }
 
     public boolean validateToken(String token, String username) {
         return username.equals(extractUsername(token)) && !isTokenExpired(token);
-    }
-
-    private boolean isTokenExpired(String token) {
-        Date expiration = Jwts.parser()
-                .verifyWith(getSigningKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload()
-                .get("exp", Date.class);
-        return expiration.before(new Date());
     }
 }

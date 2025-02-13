@@ -2,11 +2,16 @@ package com.manager.fuelmanagement.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import com.manager.fuelmanagement.model.User;
 import com.manager.fuelmanagement.service.AuthService;
 
+import jakarta.servlet.http.HttpServletRequest;
+
+import java.util.Collections;
 import java.util.Map;
 
 @RestController
@@ -31,8 +36,11 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout() {
-        return ResponseEntity.ok(Map.of("message", "Logout successful"));
+    public ResponseEntity<?> logout(HttpServletRequest request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println("Auth Status: " + (authentication != null ? authentication.isAuthenticated() : "No Authentication"));
+        
+        return ResponseEntity.ok(Collections.singletonMap("message", "Logged out successfully"));
     }
 }
 

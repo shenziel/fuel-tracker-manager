@@ -8,7 +8,7 @@ public class User {
     @Id
     private String id;
     private String username;
-    private String password; // In production, hash passwords!
+    private String password;
 
     public User() {}
 
