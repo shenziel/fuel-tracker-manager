@@ -1,24 +1,26 @@
 package com.manager.fuelmanagement.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import com.manager.fuelmanagement.model.User;
+import com.manager.fuelmanagement.security.TokenBlacklistService;
 import com.manager.fuelmanagement.service.AuthService;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import java.util.Collections;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
-    @Autowired
     private AuthService authService;
+    private final TokenBlacklistService tokenBlacklistService;
+    
+    public AuthController(AuthService authService, TokenBlacklistService tokenBlacklistService) {
+        this.authService = authService;
+        this.tokenBlacklistService = tokenBlacklistService;
+    }
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
@@ -36,11 +38,16 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(HttpServletRequest request) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("Auth Status: " + (authentication != null ? authentication.isAuthenticated() : "No Authentication"));
+    public ResponseEntity<String> logout(HttpServletRequest request) {
+        String authHeader = request.getHeader("Authorization");
         
-        return ResponseEntity.ok(Collections.singletonMap("message", "Logged out successfully"));
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            tokenBlacklistService.blacklistToken(token); // ✅ Add token to blacklist
+            return ResponseEntity.ok("Logged out successfully");
+        }
+        
+        return ResponseEntity.badRequest().body("No token found in request");
     }
 }
 

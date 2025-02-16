@@ -42,7 +42,7 @@ public class JwtUtil {
 
     public String generateToken(String username) {
         return Jwts.builder()
-                .claim("sub", username) // 👈 Replace .setSubject() with .claim("sub", username)
+                .claim("sub", username)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 hour expiry
                 .signWith(key, Jwts.SIG.HS256)
@@ -50,10 +50,10 @@ public class JwtUtil {
     }
     
     public Claims extractClaims(String token) {
-        return Jwts.parser() // ✅ Use Jwts.parser() instead of Jwts.parserBuilder()
-                .verifyWith(key) // ✅ Use verifyWith() instead of setSigningKey()
+        return Jwts.parser()
+                .verifyWith(key)
                 .build()
-                .parseSignedClaims(token) // ✅ Use parseSignedClaims() instead of parseClaimsJws()
+                .parseSignedClaims(token)
                 .getPayload();
     }
 
