@@ -1,6 +1,7 @@
 package com.manager.fuelmanagement.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.manager.fuelmanagement.model.FuelExpense;
@@ -11,16 +12,23 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/fuel")
 public class FuelExpenseController {
+	private final FuelExpenseService service;
+
     @Autowired
-    private FuelExpenseService service;
+    public FuelExpenseController(FuelExpenseService service) {
+        this.service = service;
+    }
 
     @GetMapping
-    public List<FuelExpense> getAllExpenses() {
-        return service.getAllExpenses();
+    public ResponseEntity<List<FuelExpense>> getUserExpenses(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.substring(7);
+        return ResponseEntity.ok(service.getExpensesForUser(token));
     }
 
     @PostMapping
-    public FuelExpense addExpense(@RequestBody FuelExpense expense) {
-        return service.saveExpense(expense);
+    public ResponseEntity<FuelExpense> addExpense(@RequestBody FuelExpense expense, 
+                                                  @RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.substring(7);
+        return ResponseEntity.ok(service.saveExpense(expense, token));
     }
 }

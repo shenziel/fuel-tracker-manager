@@ -24,13 +24,13 @@ public class FuelExpenseService {
     }
     
     public List<FuelExpense> getExpensesForUser(String token) {
-        String userId = jwtUtil.extractUsername(token); // ✅ Get logged-in user ID
-        return repository.findByUserId(userId); // ✅ Fetch only user's expenses
+        String userName = jwtUtil.extractUsername(token); // ✅ Get logged-in user ID
+        return repository.findByUserName(userName); // ✅ Fetch only user's expenses
     }
     
     public FuelExpense saveExpense(FuelExpense expense, String token) {
-        String userId = jwtUtil.extractUsername(token); // ✅ Get logged-in user ID
-        expense.setUserId(userId); // ✅ Save expense with user ID
+        String userName = jwtUtil.extractUsername(token); // ✅ Get logged-in user ID
+        expense.setUserId(userName); // ✅ Save expense with user ID
         return repository.save(expense);
     }
 }
