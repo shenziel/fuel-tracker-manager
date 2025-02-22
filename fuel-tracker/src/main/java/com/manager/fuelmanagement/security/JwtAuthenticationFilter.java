@@ -12,23 +12,27 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.manager.fuelmanagement.model.BlacklistedToken;
+import com.manager.fuelmanagement.repository.BlacklistedTokenRepository;
+
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.security.SignatureException;
 
 import java.io.IOException;
+import java.util.Optional;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
     private final UserDetailsService userDetailsService;
-    private final TokenBlacklistService tokenBlacklistService; // ✅ Inject blacklist service
+    private final BlacklistedTokenRepository blacklistedTokenRepository;
 
-    public JwtAuthenticationFilter(JwtUtil jwtUtil, UserDetailsService userDetailsService, TokenBlacklistService tokenBlacklistService) {
+    public JwtAuthenticationFilter(JwtUtil jwtUtil, UserDetailsService userDetailsService, BlacklistedTokenRepository blacklistedTokenRepository) {
         this.jwtUtil = jwtUtil;
         this.userDetailsService = userDetailsService;
-        this.tokenBlacklistService = tokenBlacklistService;
+        this.blacklistedTokenRepository = blacklistedTokenRepository;
     }
 
     @Override
@@ -45,10 +49,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
 
 	        // ✅ Reject if token is blacklisted
-	        if (tokenBlacklistService.isTokenBlacklisted(token)) {
-	            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token has been revoked");
-	            return;
-	        }
+        	Optional<BlacklistedToken> blacklistedToken = blacklistedTokenRepository.findById(token);
+            if (blacklistedToken.isPresent()) {
+                System.out.println("❌ Token is blacklisted! Blocking request.");
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token is blacklisted.");
+                return;
+            }
 	
 	        String username = jwtUtil.extractUsername(token);
 	

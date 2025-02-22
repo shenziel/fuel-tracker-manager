@@ -15,11 +15,11 @@ import java.util.Map;
 @RequestMapping("/auth")
 public class AuthController {
     private AuthService authService;
-    private final TokenBlacklistService tokenBlacklistService;
+    private final AuthService logoutService;
     
-    public AuthController(AuthService authService, TokenBlacklistService tokenBlacklistService) {
+    public AuthController(AuthService authService, TokenBlacklistService tokenBlacklistService, AuthService logoutService) {
         this.authService = authService;
-        this.tokenBlacklistService = tokenBlacklistService;
+        this.logoutService = logoutService;
     }
 
     @PostMapping("/register")
@@ -43,7 +43,7 @@ public class AuthController {
         
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);
-            tokenBlacklistService.blacklistToken(token); // ✅ Add token to blacklist
+            logoutService.logout(token); // ✅ Add token to blacklist
             return ResponseEntity.ok("Logged out successfully");
         }
         

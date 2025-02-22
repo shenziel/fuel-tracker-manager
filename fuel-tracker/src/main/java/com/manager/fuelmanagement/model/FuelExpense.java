@@ -12,7 +12,7 @@ public class FuelExpense {
     private double pricePerLiter;
     private double totalCost;
     private LocalDateTime date;
-    private String userId;
+    private String userName;
     
     public FuelExpense() {
         this.date = LocalDateTime.now(); // Default to current timestamp
@@ -23,7 +23,7 @@ public class FuelExpense {
         this.pricePerLiter = pricePerLiter;
         this.totalCost = amount * pricePerLiter;
         this.date = LocalDateTime.now();
-        this.userId = userId;
+        this.userName = userId;
     }
     
 	public double getAmount() {
@@ -51,9 +51,9 @@ public class FuelExpense {
 		this.date = date;
 	}
 	public String getUserId() {
-		return userId;
+		return userName;
 	}
 	public void setUserId(String userId) {
-		this.userId = userId;
+		this.userName = userId;
 	}
 }
