@@ -8,14 +8,16 @@ import java.time.LocalDateTime;
 public class FuelExpense {
     @Id
     private String id;
-    private double amount;
+    private double amount; // Liters of fuel
+    private double distance; // Kilometers traveled (Optional)
     private double pricePerLiter;
     private double totalCost;
     private LocalDateTime date;
     private String userName;
+    private boolean fullTank;
     
     public FuelExpense() {
-        this.date = LocalDateTime.now(); // Default to current timestamp
+        this.date = LocalDateTime.now();
     }
 
     public FuelExpense(double amount, double pricePerLiter, String userId) {
@@ -50,10 +52,26 @@ public class FuelExpense {
 	public void setDate(LocalDateTime date) {
 		this.date = date;
 	}
-	public String getUserId() {
+	public String getUserName() {
 		return userName;
 	}
-	public void setUserId(String userId) {
-		this.userName = userId;
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+	public double getDistance() {
+		return distance;
+	}
+
+	public void setDistance(double distance) {
+		this.distance = distance;
+	}
+
+	public boolean isFullTank() {
+		return fullTank;
+	}
+
+	public void setFullTank(boolean fullTank) {
+		this.fullTank = fullTank;
 	}
 }

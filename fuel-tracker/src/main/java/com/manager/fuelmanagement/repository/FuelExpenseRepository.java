@@ -11,4 +11,6 @@ public interface FuelExpenseRepository extends MongoRepository<FuelExpense, Stri
 
     @Query("{ 'userName' : ?0 }")
 	List<FuelExpense> findByUserName(String userName);
+    
+    List<FuelExpense> findByUserIdOrderByDateDesc(String userId);
 }
