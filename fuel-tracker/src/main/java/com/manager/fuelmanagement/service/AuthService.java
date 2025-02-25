@@ -1,6 +1,5 @@
 package com.manager.fuelmanagement.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +9,6 @@ import com.manager.fuelmanagement.repository.BlacklistedTokenRepository;
 import com.manager.fuelmanagement.repository.UserRepository;
 import com.manager.fuelmanagement.security.JwtUtil;
 
-import java.time.Instant;
 import java.util.Date;
 import java.util.Optional;
 
