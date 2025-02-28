@@ -1,6 +1,8 @@
 package com.manager.fuelmanagement.service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,16 +23,23 @@ public class FuelExpenseService {
         this.jwtUtil = jwtUtil;
     }
     
-    public List<FuelExpense> getExpensesForUser(String token) {
+    public List<FuelExpense> getAllExpensesByUser(String token) {
         String userName = jwtUtil.extractUsername(token);
         System.out.println("username: " + userName);
-        return repository.findByUserName(userName);
+        return repository.findByUserNameOrderByDateDesc(userName);
+    }
+    
+    public Optional<FuelExpense> getLastExpense(String userId) {
+        return repository.findTopByUserNameOrderByDateDesc(userId);
     }
     
     public FuelExpense saveExpense(FuelExpense expense, String token) {
         String userName = jwtUtil.extractUsername(token);
         System.out.println("username: " + userName);
         expense.setUserName(userName);
+        if (expense.getDate() == null) {
+            expense.setDate(LocalDate.now());
+        }
         return repository.save(expense);
     }
     
@@ -58,7 +67,7 @@ public class FuelExpenseService {
     public FuelStats getStatsSinceLastRefuel(String token) {
     	String userName = jwtUtil.extractUsername(token);
         System.out.println("username: " + userName);
-        List<FuelExpense> expenses = repository.findByUserIdOrderByDateDesc(userName);
+        List<FuelExpense> expenses = repository.findByUserNameOrderByDateDesc(userName);
 
         if (expenses.isEmpty()) {
             return new FuelStats(0.0, 0.0);

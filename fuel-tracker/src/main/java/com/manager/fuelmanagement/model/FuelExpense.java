@@ -2,7 +2,8 @@ package com.manager.fuelmanagement.model;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import java.time.LocalDateTime;
+
+import java.time.LocalDate;
 
 @Document(collection = "fuel_expenses")
 public class FuelExpense {
@@ -12,20 +13,21 @@ public class FuelExpense {
     private double distance; // Kilometers traveled (Optional)
     private double pricePerLiter;
     private double totalCost;
-    private LocalDateTime date;
+    private LocalDate date;
     private String userName;
     private boolean fullTank;
     
     public FuelExpense() {
-        this.date = LocalDateTime.now();
+        this.date = LocalDate.now();
     }
 
-    public FuelExpense(double amount, double pricePerLiter, String userId) {
+    public FuelExpense(double amount, double pricePerLiter, String userName, double distance, boolean fullTank) {
         this.amount = amount;
         this.pricePerLiter = pricePerLiter;
         this.totalCost = amount * pricePerLiter;
-        this.date = LocalDateTime.now();
-        this.userName = userId;
+        this.distance = distance;
+        this.fullTank = fullTank;
+        this.date = date != null ? date : LocalDate.now();
     }
     
 	public double getAmount() {
@@ -33,12 +35,14 @@ public class FuelExpense {
 	}
 	public void setAmount(double amount) {
 		this.amount = amount;
+		this.totalCost = amount * this.pricePerLiter;
 	}
 	public double getPricePerLiter() {
 		return pricePerLiter;
 	}
 	public void setPricePerLiter(double pricePerLiter) {
 		this.pricePerLiter = pricePerLiter;
+		this.totalCost = this.amount * pricePerLiter;
 	}
 	public double getTotalCost() {
 		return totalCost;
@@ -46,10 +50,10 @@ public class FuelExpense {
 	public void setTotalCost(double totalCost) {
 		this.totalCost = totalCost;
 	}
-	public LocalDateTime getDate() {
+	public LocalDate getDate() {
 		return date;
 	}
-	public void setDate(LocalDateTime date) {
+	public void setDate(LocalDate date) {
 		this.date = date;
 	}
 	public String getUserName() {

@@ -23,7 +23,7 @@ public class FuelExpenseController {
     @GetMapping
     public ResponseEntity<List<FuelExpense>> getUserExpenses(@RequestHeader("Authorization") String authHeader) {
         String token = authHeader.substring(7);
-        return ResponseEntity.ok(service.getExpensesForUser(token));
+        return ResponseEntity.ok(service.getAllExpensesByUser(token));
     }
 
     @PostMapping
