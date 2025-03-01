@@ -7,5 +7,5 @@ import com.manager.fuelmanagement.model.Vehicle;
 import java.util.List;
 
 public interface VehicleRepository extends MongoRepository<Vehicle, String> {
-    List<Vehicle> findByUserId(String userId);
+    List<Vehicle> findByUserName(String userName);
 }

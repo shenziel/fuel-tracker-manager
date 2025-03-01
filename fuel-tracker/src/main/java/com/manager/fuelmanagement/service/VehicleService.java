@@ -27,7 +27,7 @@ public class VehicleService {
 
     public List<Vehicle> getUserVehicles(String token) {
     	String userName = jwtUtil.extractUsername(token);
-        return repository.findByUserId(userName);
+        return repository.findByUserName(userName);
     }
 
     public Optional<Vehicle> getVehicleById(String id) {

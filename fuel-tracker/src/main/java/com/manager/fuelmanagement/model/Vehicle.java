@@ -10,6 +10,7 @@ public class Vehicle {
     private String userName; // To associate the vehicle with a user
     private String make;
     private String model;
+    private String type;
     private int year;
     private double mileage; // Kilometrage in km
     private String licensePlate;
@@ -17,13 +18,14 @@ public class Vehicle {
     // Constructors
     public Vehicle() {}
 
-    public Vehicle(String userName, String make, String model, int year, double mileage, String licensePlate) {
+    public Vehicle(String userName, String make, String model, int year, double mileage, String licensePlate, String type) {
         this.userName = userName;
         this.make = make;
         this.model = model;
         this.year = year;
         this.mileage = mileage;
         this.licensePlate = licensePlate;
+        this.type = type;
     }
 
     public String getId() { return id; }
@@ -46,4 +48,12 @@ public class Vehicle {
 
     public String getLicensePlate() { return licensePlate; }
     public void setLicensePlate(String licensePlate) { this.licensePlate = licensePlate; }
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
 }

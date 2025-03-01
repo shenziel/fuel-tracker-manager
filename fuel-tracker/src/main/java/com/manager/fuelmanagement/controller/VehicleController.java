@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.*;
 import com.manager.fuelmanagement.model.Vehicle;
 import com.manager.fuelmanagement.service.VehicleService;
 
-import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
