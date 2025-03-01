@@ -44,10 +44,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String token = authHeader.substring(7);
         try {
-	        // ✅ Reject if token is blacklisted
         	Optional<BlacklistedToken> blacklistedToken = blacklistedTokenRepository.findById(token);
             if (blacklistedToken.isPresent()) {
-                System.out.println("❌ Token is blacklisted! Blocking request.");
+                System.out.println("Token is blacklisted! Blocking request.");
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token is blacklisted.");
                 return;
             }
@@ -64,10 +63,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	            }
 	        }
         } catch (ExpiredJwtException e) {
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token expired, please login again");
+        	response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Token has expired. Please log in again.\"}");
             return;
         } catch (SignatureException | MalformedJwtException e) {
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid token");
+        	response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Invalid token.\"}");
             return;
         }
 

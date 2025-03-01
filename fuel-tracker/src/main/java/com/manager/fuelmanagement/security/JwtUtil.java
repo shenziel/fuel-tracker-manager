@@ -27,7 +27,6 @@ public class JwtUtil {
         if (secretKey == null || secretKey.isEmpty()) {
             throw new IllegalStateException("JWT Secret Key is missing or empty!");
         }
-        // Initialize key after secretKey is set
         this.key = Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
     }
 

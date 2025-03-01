@@ -24,9 +24,9 @@ public class TokenBlacklistInitializer {
         List<BlacklistedToken> activeTokens = tokenRepository.findByExpiryDateAfter(Instant.now());
 
         if (!activeTokens.isEmpty()) {
-            System.out.println("⚠️ Blacklisting " + activeTokens.size() + " active tokens...");
+            System.out.println("Blacklisting " + activeTokens.size() + " active tokens...");
         } else {
-            System.out.println("✅ No active tokens to blacklist.");
+            System.out.println("No active tokens to blacklist.");
         }
     }
 }
