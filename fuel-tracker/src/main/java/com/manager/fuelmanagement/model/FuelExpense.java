@@ -15,18 +15,21 @@ public class FuelExpense {
     private double totalCost;
     private LocalDate date;
     private String userName;
+    private String licensePlate;
     private boolean fullTank;
     
     public FuelExpense() {
         this.date = LocalDate.now();
     }
 
-    public FuelExpense(double amount, double pricePerLiter, String userName, double distance, boolean fullTank) {
+    public FuelExpense(double amount, double pricePerLiter, String userName, double distance, boolean fullTank, String licensePlate) {
         this.amount = amount;
         this.pricePerLiter = pricePerLiter;
         this.totalCost = amount * pricePerLiter;
         this.distance = distance;
         this.fullTank = fullTank;
+        this.userName = userName;
+        this.licensePlate = licensePlate;
         this.date = date != null ? date : LocalDate.now();
     }
     
@@ -77,5 +80,13 @@ public class FuelExpense {
 
 	public void setFullTank(boolean fullTank) {
 		this.fullTank = fullTank;
+	}
+
+	public String getLicensePlate() {
+		return licensePlate;
+	}
+
+	public void setLicensePlate(String licensePlate) {
+		this.licensePlate = licensePlate;
 	}
 }
