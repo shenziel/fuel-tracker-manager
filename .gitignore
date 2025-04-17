@@ -30,7 +30,13 @@ fuel-tracker/bin
 fuel-tracker/.settings
 fuel-tracker/.gradle
 fuel-tracker/gradle
+fuel-tracker/gradlew.bat
 fuel-tracker/.mvn
 fuel-tracker/mvnw
 fuel-tracker/mvnw.cmd
 fuel-tracker/pom.xml
+fuel-tracker/.idea/
+
+/.idea
+*.iml
+.metadata/.lock

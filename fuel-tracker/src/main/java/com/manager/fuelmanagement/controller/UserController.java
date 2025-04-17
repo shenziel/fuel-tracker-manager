@@ -1,33 +1,38 @@
 package com.manager.fuelmanagement.controller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.manager.fuelmanagement.service.UserService;
 
-import java.util.Map;
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/auth")
 public class UserController {
-    @Autowired
-    private UserService userService;
+	@Autowired
+	private UserService userService;
 
-    @PostMapping("/login")
-    public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
-        if (userService.authenticate(username, password)) {
-            return Map.of("message", "Login successful!");
-        }
-        return Map.of("error", "Invalid username or password");
-    }
+	@PostMapping("/login")
+	public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
+		if (userService.authenticate(username, password)) {
+			return Map.of("message", "Login successful!");
+		}
+		return Map.of("error", "Invalid username or password");
+	}
 
-    @PostMapping("/register")
-    public Map<String, String> register(@RequestParam String username, @RequestParam String password) {
-        try {
-            userService.registerUser(username, password);
-            return Map.of("message", "User registered successfully!");
-        } catch (RuntimeException e) {
-            return Map.of("error", e.getMessage());
-        }
-    }
+	@PostMapping("/register")
+	public Map<String, String> register(@RequestParam String username, @RequestParam String password) {
+		try {
+			userService.registerUser(username, password);
+			return Map.of("message", "User registered successfully!");
+		} catch (RuntimeException e) {
+			return Map.of("error", e.getMessage());
+		}
+	}
 }

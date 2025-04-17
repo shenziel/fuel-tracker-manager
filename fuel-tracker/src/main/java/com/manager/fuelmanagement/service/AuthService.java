@@ -28,6 +28,9 @@ public class AuthService {
 
     public String register(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        if (userRepository.findByUsername(user.getUsername()).isPresent()) {
+            throw new IllegalStateException("Username already exists. Please choose a different one.");
+        }
         userRepository.save(user);
         return "User registered successfully";
     }

@@ -1,6 +1,7 @@
 package com.manager.fuelmanagement.model;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "vehicles")
@@ -12,18 +13,19 @@ public class Vehicle {
     private String model;
     private String type;
     private int year;
-    private double mileage; // Kilometrage in km
+    private double kilometrage; // kilometrage in km
+    @Indexed(unique = true)
     private String licensePlate;
 
     // Constructors
     public Vehicle() {}
 
-    public Vehicle(String userName, String make, String model, int year, double mileage, String licensePlate, String type) {
+    public Vehicle(String userName, String make, String model, int year, double kilometrage, String licensePlate, String type) {
         this.userName = userName;
         this.make = make;
         this.model = model;
         this.year = year;
-        this.mileage = mileage;
+        this.kilometrage = kilometrage;
         this.licensePlate = licensePlate;
         this.type = type;
     }
@@ -43,8 +45,8 @@ public class Vehicle {
     public int getYear() { return year; }
     public void setYear(int year) { this.year = year; }
 
-    public double getMileage() { return mileage; }
-    public void setMileage(double mileage) { this.mileage = mileage; }
+    public double getKilometrage() { return kilometrage; }
+    public void setKilometrage(double mileage) { this.kilometrage = mileage; }
 
     public String getLicensePlate() { return licensePlate; }
     public void setLicensePlate(String licensePlate) { this.licensePlate = licensePlate; }
