@@ -19,7 +19,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
-	private AuthService authService;
+	private final AuthService authService;
 	private final AuthService logoutService;
 
 	public AuthController(AuthService authService, TokenBlacklistService tokenBlacklistService,

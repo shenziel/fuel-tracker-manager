@@ -16,8 +16,8 @@ import com.manager.fuelmanagement.security.JwtUtil;
 
 @Service
 public class FuelExpenseService {
-    private FuelExpenseRepository fuelExpenseRepository;
-    private VehicleRepository vehicleRepository;
+    private final FuelExpenseRepository fuelExpenseRepository;
+    private final VehicleRepository vehicleRepository;
     private final JwtUtil jwtUtil;
 
     @Autowired
@@ -52,6 +52,7 @@ public class FuelExpenseService {
         
         // Update the vehicle's kilometrage
         vehicle.setKilometrage(vehicle.getKilometrage() + expense.getDistance());
+        expense.setKilometrage(vehicle.getKilometrage());
         vehicleRepository.save(vehicle);
         return fuelExpenseRepository.save(expense);
     }
