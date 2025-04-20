@@ -3,6 +3,7 @@ package com.manager.fuelmanagement.controller;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +19,7 @@ import com.manager.fuelmanagement.service.VehicleService;
 
 @CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/api/vehicles")
+@RequestMapping("/api/vehicle")
 public class VehicleController {
 	private final VehicleService service;
 
@@ -38,11 +39,13 @@ public class VehicleController {
 		return service.getUserVehicles(token);
 	}
 
-	@GetMapping("/by-plate")
-	public Vehicle getVehicleByPlate(@RequestHeader("Authorization") String authHeader,
-			@RequestBody String licensePlate) {
+	@GetMapping("/plate/{licensePlate}")
+	public ResponseEntity<Vehicle> getVehicleByPlate(@RequestHeader("Authorization") String authHeader,
+													 @PathVariable String licensePlate) {
 		String token = authHeader.substring(7);
-		return service.getVehicleByUserNameAndLicensePlate(token, licensePlate).get();
+		Vehicle vehicle = service.getVehicleByLicensePlate(token, licensePlate);
+
+		return ResponseEntity.ok(vehicle);
 	}
 
 	@GetMapping("/{id}")

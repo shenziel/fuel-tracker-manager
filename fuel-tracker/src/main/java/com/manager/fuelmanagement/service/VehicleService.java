@@ -1,5 +1,7 @@
 package com.manager.fuelmanagement.service;
 
+import com.manager.fuelmanagement.exception.VehicleAccessDeniedException;
+import com.manager.fuelmanagement.exception.VehicleNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.manager.fuelmanagement.model.Vehicle;
@@ -40,6 +42,16 @@ public class VehicleService {
     public Optional<Vehicle> getVehicleByUserNameAndLicensePlate(String token, String licensePlate) {
     	String userName = jwtUtil.extractUsername(token);
         return vehicleRepository.findByUserNameAndLicensePlate(userName, licensePlate);
+    }
+
+    public Vehicle getVehicleByLicensePlate(String token, String licensePlate) {
+        String username = jwtUtil.extractUsername(token);
+        Vehicle vehicle = vehicleRepository.findByLicensePlate(licensePlate)
+                .orElseThrow(() -> new VehicleNotFoundException(licensePlate));
+        if (!vehicle.getUserName().equals(username)) {
+            throw new VehicleAccessDeniedException(licensePlate);
+        }
+        return vehicle;
     }
 
     public void deleteVehicle(String id) {

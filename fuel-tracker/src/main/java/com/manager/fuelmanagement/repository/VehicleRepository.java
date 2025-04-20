@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface VehicleRepository extends MongoRepository<Vehicle, String> {
     List<Vehicle> findByUserName(String userName);
     Optional<Vehicle> findByUserNameAndLicensePlate(String userName, String licensePlate);
+    Optional<Vehicle> findByLicensePlate(String licensePlate);
 }
