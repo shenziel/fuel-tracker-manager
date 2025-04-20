@@ -8,6 +8,7 @@ import com.manager.fuelmanagement.model.BlacklistedToken;
 import com.manager.fuelmanagement.repository.BlacklistedTokenRepository;
 
 import java.time.Instant;
+import java.util.Date;
 import java.util.List;
 
 @Component
@@ -21,7 +22,7 @@ public class TokenBlacklistInitializer {
 
     @EventListener(ApplicationReadyEvent.class)
     public void blacklistActiveTokens() {
-        List<BlacklistedToken> activeTokens = tokenRepository.findByExpiryDateAfter(Instant.now());
+        List<BlacklistedToken> activeTokens = tokenRepository.findByExpiryDateAfter(Date.from(Instant.now()));
 
         if (!activeTokens.isEmpty()) {
             System.out.println("Blacklisting " + activeTokens.size() + " active tokens...");
