@@ -15,8 +15,12 @@ import com.manager.fuelmanagement.service.UserService;
 @RestController
 @RequestMapping("/api/auth")
 public class UserController {
+	private final UserService userService;
+
 	@Autowired
-	private UserService userService;
+	public UserController(UserService service) {
+		userService = service;
+	}
 
 	@PostMapping("/login")
 	public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
