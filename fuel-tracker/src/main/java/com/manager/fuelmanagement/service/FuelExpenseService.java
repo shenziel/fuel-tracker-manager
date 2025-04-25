@@ -49,8 +49,7 @@ public class FuelExpenseService {
             throw new IllegalStateException("Vehicle not found!");
         }
         Vehicle vehicle = vehicleOpt.get();
-        
-        // Update the vehicle's kilometrage
+
         vehicle.setKilometrage(vehicle.getKilometrage() + expense.getDistance());
         expense.setKilometrage(vehicle.getKilometrage());
         vehicleRepository.save(vehicle);

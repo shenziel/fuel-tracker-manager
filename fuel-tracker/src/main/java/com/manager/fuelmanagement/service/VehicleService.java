@@ -1,7 +1,11 @@
 package com.manager.fuelmanagement.service;
 
+import com.manager.fuelmanagement.dto.VehicleWithExpensesDTO;
 import com.manager.fuelmanagement.exception.VehicleAccessDeniedException;
 import com.manager.fuelmanagement.exception.VehicleNotFoundException;
+import com.manager.fuelmanagement.model.FuelExpense;
+import com.manager.fuelmanagement.repository.FuelExpenseRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.manager.fuelmanagement.model.Vehicle;
@@ -14,10 +18,13 @@ import java.util.Optional;
 @Service
 public class VehicleService {
     private final VehicleRepository vehicleRepository;
+    private final FuelExpenseRepository fuelExpenseRepository;
     private final JwtUtil jwtUtil;
 
-    public VehicleService(VehicleRepository vehicleRepository, JwtUtil jwtUtil) {
+    @Autowired
+    public VehicleService(VehicleRepository vehicleRepository, FuelExpenseRepository fuelExpenseRepository, JwtUtil jwtUtil) {
         this.vehicleRepository = vehicleRepository;
+        this.fuelExpenseRepository = fuelExpenseRepository;
         this.jwtUtil = jwtUtil;
     }
 
@@ -39,9 +46,14 @@ public class VehicleService {
         return vehicleRepository.findById(id);
     }
     
-    public Optional<Vehicle> getVehicleByUserNameAndLicensePlate(String token, String licensePlate) {
-    	String userName = jwtUtil.extractUsername(token);
-        return vehicleRepository.findByUserNameAndLicensePlate(userName, licensePlate);
+    public List<VehicleWithExpensesDTO> getVehiclesWithExpensesForUser(String token) {
+    	String username = jwtUtil.extractUsername(token);
+        List<Vehicle> vehicles = vehicleRepository.findByUserName(username);
+
+        return vehicles.stream().map(vehicle -> {
+            List<FuelExpense> expenses = fuelExpenseRepository.findByVehicleLicensePlate(vehicle.getLicensePlate());
+            return new VehicleWithExpensesDTO(vehicle, expenses);
+        }).toList();
     }
 
     public Vehicle getVehicleByLicensePlate(String token, String licensePlate) {

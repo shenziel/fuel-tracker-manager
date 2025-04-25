@@ -3,6 +3,7 @@ package com.manager.fuelmanagement.controller;
 import java.util.List;
 import java.util.Optional;
 
+import com.manager.fuelmanagement.dto.VehicleWithExpensesDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,40 +22,47 @@ import com.manager.fuelmanagement.service.VehicleService;
 @RestController
 @RequestMapping("/api/vehicle")
 public class VehicleController {
-	private final VehicleService service;
+	private final VehicleService vehicleService;
 
 	public VehicleController(VehicleService service) {
-		this.service = service;
+		this.vehicleService = service;
 	}
 
 	@PostMapping
 	public Vehicle addVehicle(@RequestBody Vehicle vehicle, @RequestHeader("Authorization") String authHeader) {
 		String token = authHeader.substring(7);
-		return service.saveVehicle(vehicle, token);
+		return vehicleService.saveVehicle(vehicle, token);
 	}
 
 	@GetMapping
 	public List<Vehicle> getUserVehicles(@RequestHeader("Authorization") String authHeader) {
 		String token = authHeader.substring(7);
-		return service.getUserVehicles(token);
+		return vehicleService.getUserVehicles(token);
 	}
 
 	@GetMapping("/plate/{licensePlate}")
 	public ResponseEntity<Vehicle> getVehicleByPlate(@RequestHeader("Authorization") String authHeader,
 													 @PathVariable String licensePlate) {
 		String token = authHeader.substring(7);
-		Vehicle vehicle = service.getVehicleByLicensePlate(token, licensePlate);
+		Vehicle vehicle = vehicleService.getVehicleByLicensePlate(token, licensePlate);
 
 		return ResponseEntity.ok(vehicle);
 	}
 
+	@GetMapping("/expenses")
+	public ResponseEntity<List<VehicleWithExpensesDTO>> getMyVehiclesWithExpenses(@RequestHeader("Authorization") String authHeader) {
+		String token = authHeader.substring(7);
+		List<VehicleWithExpensesDTO> data = vehicleService.getVehiclesWithExpensesForUser(token);
+		return ResponseEntity.ok(data);
+	}
+
 	@GetMapping("/{id}")
 	public Optional<Vehicle> getVehicle(@PathVariable String id) {
-		return service.getVehicleById(id);
+		return vehicleService.getVehicleById(id);
 	}
 
 	@DeleteMapping("/{id}")
 	public void deleteVehicle(@PathVariable String id) {
-		service.deleteVehicle(id);
+		vehicleService.deleteVehicle(id);
 	}
 }
