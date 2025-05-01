@@ -25,17 +25,16 @@
 hs_err_pid*
 replay_pid*
 
-fuel-tracker/build
-fuel-tracker/bin
-fuel-tracker/.settings
-fuel-tracker/.gradle
-fuel-tracker/gradle
-fuel-tracker/gradlew.bat
-fuel-tracker/.mvn
-fuel-tracker/mvnw
-fuel-tracker/mvnw.cmd
-fuel-tracker/pom.xml
-fuel-tracker/.idea/
+/build
+/bin
+.settings
+.gradle
+/gradle
+.mvn
+mvnw
+mvnw.cmd
+pom.xml
+.idea/
 
 /.idea
 *.iml
