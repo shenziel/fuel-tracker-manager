@@ -2,6 +2,7 @@ package com.manager.fuelmanagement.controller;
 
 import java.util.Map;
 
+import com.manager.fuelmanagement.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,8 +34,8 @@ public class UserController {
 	@PostMapping("/register")
 	public Map<String, String> register(@RequestParam String username, @RequestParam String password) {
 		try {
-			userService.registerUser(username, password);
-			return Map.of("message", "User registered successfully!");
+			User user = userService.registerUser(username, password);
+			return Map.of("message", "User " + user.getUsername() + " registered successfully!");
 		} catch (RuntimeException e) {
 			return Map.of("error", e.getMessage());
 		}
