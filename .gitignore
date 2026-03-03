@@ -39,3 +39,4 @@ pom.xml
 /.idea
 *.iml
 .metadata/.lock
+.env
